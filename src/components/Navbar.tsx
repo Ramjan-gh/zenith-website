@@ -28,7 +28,7 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-sm">
+    <header className="site-header sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-sm">
       <nav
         aria-label="প্রধান নেভিগেশন"
         className="section-wrap flex min-h-[76px] items-center justify-between gap-6"

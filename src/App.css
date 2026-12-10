@@ -175,6 +175,10 @@ textarea:focus-visible {
   transform: scaleX(1);
 }
 
+.site-header {
+  box-shadow: 0 4px 24px rgb(87 23 35 / 5%);
+}
+
 .hero {
   isolation: isolate;
   background:
@@ -224,6 +228,194 @@ textarea:focus-visible {
 .hero-banner:hover {
   transform: translateY(-4px);
   box-shadow: 0 30px 80px rgb(45 10 20 / 34%);
+}
+
+.hero-banner::before {
+  position: absolute;
+  z-index: 4;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  pointer-events: none;
+  content: "";
+}
+
+.hero-carousel {
+  position: relative;
+  overflow: hidden;
+  background: #f4ecec;
+}
+
+.hero-carousel-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.025);
+  transition:
+    opacity 700ms ease,
+    transform 5s ease;
+}
+
+.hero-carousel-image.is-active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-carousel-shade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(57 8 18 / 35%) 0%, transparent 42%),
+    linear-gradient(0deg, rgb(57 8 18 / 48%) 0%, transparent 35%);
+  pointer-events: none;
+}
+
+.hero-carousel-caption {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: white;
+  text-shadow: 0 2px 12px rgb(45 10 20 / 35%);
+  animation: carousel-caption-enter 500ms ease both;
+}
+
+.hero-carousel-caption span {
+  font-family: var(--serif);
+  font-size: clamp(16px, 2vw, 24px);
+}
+
+.hero-carousel-caption strong {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.hero-carousel-controls {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-carousel-dots {
+  display: flex;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  background: rgb(74 15 26 / 55%);
+  backdrop-filter: blur(6px);
+}
+
+.hero-carousel-dot {
+  width: 8px;
+  height: 8px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 55%);
+  transition:
+    width 180ms ease,
+    background 180ms ease;
+}
+
+.hero-carousel-dot.is-active {
+  width: 24px;
+  background: white;
+}
+
+.hero-carousel-pause {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  background: rgb(74 15 26 / 55%);
+  color: white;
+  backdrop-filter: blur(6px);
+}
+
+.hero-carousel-arrow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 38%);
+  border-radius: 999px;
+  background: rgb(74 15 26 / 48%);
+  color: white;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    opacity 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+  backdrop-filter: blur(6px);
+}
+
+.hero-carousel-arrow-left {
+  left: 16px;
+}
+
+.hero-carousel-arrow-right {
+  right: 16px;
+}
+
+.hero-carousel:hover .hero-carousel-arrow,
+.hero-carousel:focus-within .hero-carousel-arrow {
+  opacity: 1;
+}
+
+.hero-carousel-arrow:hover {
+  background: rgb(169 71 84 / 92%);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hero-carousel-progress {
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #ffd0c9;
+  transform-origin: left;
+  animation: carousel-progress 4.5s linear both;
+}
+
+@keyframes carousel-caption-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes carousel-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }
 
 .hero-marquee {
@@ -341,6 +533,34 @@ textarea:focus-visible {
 @media (max-width: 767px) {
   .section-wrap {
     width: min(100% - 36px, 560px);
+  }
+
+  .hero-carousel-caption {
+    left: 12px;
+    bottom: 10px;
+  }
+
+  .hero-carousel-caption span {
+    font-size: 14px;
+  }
+
+  .hero-carousel-controls {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .hero-carousel-arrow {
+    width: 38px;
+    height: 38px;
+    opacity: 0.82;
+  }
+
+  .hero-carousel-arrow-left {
+    left: 8px;
+  }
+
+  .hero-carousel-arrow-right {
+    right: 8px;
   }
 
   .hero-watermark {

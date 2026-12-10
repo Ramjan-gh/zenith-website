@@ -1,6 +1,51 @@
-import { ArrowDown, ArrowRight, MapPin, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, MapPin, Pause, Play, Sparkles } from 'lucide-react'
+
+const heroPhotos = [
+  {
+    src: '/595298661_1537845153985039_279402178270049398_n.jpg',
+    alt: 'জেনিথ প্রাইভেট কেয়ারের শিক্ষার্থী ও শিক্ষাক্রম',
+  },
+  {
+    src: '/546929567_1499445114491710_4138032142164308015_n.jpg',
+    alt: 'জেনিথ প্রাইভেট কেয়ারে পাঠদান',
+  },
+  {
+    src: '/480958814_1314823962953827_5043856519957030155_n.jpg',
+    alt: 'জেনিথ প্রাইভেট কেয়ারের শিক্ষা পরিবেশ',
+  },
+  {
+    src: '/480510456_1308601290242761_3413060630046709636_n.jpg',
+    alt: 'জেনিথ প্রাইভেট কেয়ারের ক্লাস কার্যক্রম',
+  },
+  {
+    src: '/72750064_111775516921235_8498513064893612032_n.jpg',
+    alt: 'জেনিথ প্রাইভেট কেয়ারের শিক্ষার্থী',
+  },
+]
 
 export function Hero() {
+  const [activePhoto, setActivePhoto] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    if (isPaused) return
+
+    const timer = window.setInterval(() => {
+      setActivePhoto((current) => (current + 1) % heroPhotos.length)
+    }, 4500)
+
+    return () => window.clearInterval(timer)
+  }, [isPaused])
+
+  const showPrevious = () => {
+    setActivePhoto((current) => (current - 1 + heroPhotos.length) % heroPhotos.length)
+  }
+
+  const showNext = () => {
+    setActivePhoto((current) => (current + 1) % heroPhotos.length)
+  }
+
   return (
     <section id="home" className="hero relative overflow-hidden">
       <img
@@ -37,14 +82,69 @@ export function Hero() {
             মধ্য নন্দীপাড়া, ঢাকা
           </div>
         </div>
-        <div className="hero-banner relative mt-9 overflow-hidden rounded-sm border border-white/35 bg-white p-1.5 shadow-[0_24px_70px_rgba(45,10,20,0.28)] sm:mt-11 sm:p-2">
-          <img
-            alt="জেনিথ প্রাইভেট কেয়ারের প্রচারমূলক ব্যানার"
-            className="block h-auto w-full"
-            decoding="async"
-            fetchPriority="high"
-            src="/773633645_4032129706918849_7352118175414682804_n.jpg"
-          />
+        <div
+          className="hero-banner relative mt-9 overflow-hidden rounded-sm border border-white/35 bg-white p-1.5 shadow-[0_24px_70px_rgba(45,10,20,0.28)] sm:mt-11 sm:p-2"
+          role="region"
+          aria-label="জেনিথ প্রাইভেট কেয়ারের ছবি"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div className="hero-carousel aspect-[16/10] sm:aspect-[16/7]">
+            {heroPhotos.map((photo, index) => (
+              <img
+                key={photo.src}
+                alt={photo.alt}
+                className={`hero-carousel-image ${index === activePhoto ? 'is-active' : ''}`}
+                decoding="async"
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                src={photo.src}
+              />
+            ))}
+            <div className="hero-carousel-shade" aria-hidden="true" />
+            <div className="hero-carousel-caption" key={activePhoto}>
+              <span>জেনিথ পরিবার</span>
+              <strong>{String(activePhoto + 1).padStart(2, '0')} / {String(heroPhotos.length).padStart(2, '0')}</strong>
+            </div>
+            <button
+              type="button"
+              className="hero-carousel-arrow hero-carousel-arrow-left"
+              aria-label="আগের ছবি"
+              onClick={showPrevious}
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              className="hero-carousel-arrow hero-carousel-arrow-right"
+              aria-label="পরের ছবি"
+              onClick={showNext}
+            >
+              <ChevronRight size={20} />
+            </button>
+            <div className="hero-carousel-controls">
+              <div className="hero-carousel-dots" aria-label="ছবি নির্বাচন করুন">
+              {heroPhotos.map((photo, index) => (
+                <button
+                  key={photo.src}
+                  type="button"
+                  className={`hero-carousel-dot ${index === activePhoto ? 'is-active' : ''}`}
+                  aria-label={`ছবি ${index + 1}`}
+                  aria-current={index === activePhoto ? 'true' : undefined}
+                  onClick={() => setActivePhoto(index)}
+                />
+              ))}
+              </div>
+              <button
+                type="button"
+                className="hero-carousel-pause"
+                aria-label={isPaused ? 'ছবি অটো-চালু করুন' : 'ছবি অটো-ঘূর্ণন বিরত করুন'}
+                onClick={() => setIsPaused((paused) => !paused)}
+              >
+                {isPaused ? <Play size={12} fill="currentColor" /> : <Pause size={12} fill="currentColor" />}
+              </button>
+            </div>
+            {!isPaused && <div key={activePhoto} className="hero-carousel-progress" />}
+          </div>
         </div>
         <div aria-hidden="true" className="hero-marquee mt-8 border-y border-white/20 py-3">
           <div className="hero-marquee-track">
