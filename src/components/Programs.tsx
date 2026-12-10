@@ -57,6 +57,18 @@ export function Programs() {
             )
           })}
         </div>
+        <div className="feature-strip mt-12">
+          <img
+            className="feature-strip-photo"
+            src="/546929567_1499445114491710_4138032142164308015_n.jpg"
+            alt="জেনিথ প্রাইভেট কেয়ারে পাঠদান"
+            loading="lazy"
+          />
+          <div className="feature-strip-copy">
+            <span>শ্রেণিভিত্তিক সহায়তা</span>
+            <p>প্রয়োজন অনুযায়ী শেখা, নিয়মিত অনুশীলন এবং অগ্রগতির ধারাবাহিকতা।</p>
+          </div>
+        </div>
       </div>
     </section>
   )

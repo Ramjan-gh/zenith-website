@@ -9,6 +9,13 @@ export function Contact() {
           <p className="eyebrow mb-5">দেখা করুন বা যোগাযোগ করুন</p>
           <h2 className="section-title">আপনার পাশে আছি, শুরু হোক আজই।</h2>
         </div>
+        <div className="contact-feature-image mt-9">
+          <img
+            src="/773633645_4032129706918849_7352118175414682804_n.jpg"
+            alt="জেনিথ প্রাইভেট কেয়ারের পরিচিতি"
+            loading="lazy"
+          />
+        </div>
         <div className="mt-12 grid gap-10 border-t border-[#e7e9ec] pt-9 md:grid-cols-[1fr_1fr_1.3fr] md:gap-12">
           <div>
             <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.05em] text-[#9e3b46]">

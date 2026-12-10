@@ -41,6 +41,13 @@ export function AdmissionInquiry() {
     <section id="admission" className="bg-[#fcf8f8] py-24 md:py-28">
       <div className="section-wrap grid overflow-hidden bg-white shadow-[0_20px_70px_rgba(16,31,61,0.07)] lg:grid-cols-[0.86fr_1.14fr]">
         <div className="bg-[#8c2433] p-8 text-white sm:p-11 lg:p-12">
+          <div className="admission-feature-image">
+            <img
+              src="/72750064_111775516921235_8498513064893612032_n.jpg"
+              alt="জেনিথ প্রাইভেট কেয়ারের শিক্ষার্থীরা"
+              loading="lazy"
+            />
+          </div>
           <p className="eyebrow mb-5 text-[#f4c2b8]">যোগাযোগ শুরু করুন</p>
           <h2 className="font-editorial text-[clamp(2.4rem,4vw,3.5rem)] leading-[1.12] tracking-[-0.035em]">
             আপনার সন্তানের জন্য পরবর্তী পদক্ষেপ নিন।

@@ -4,27 +4,19 @@ export function About() {
   return (
     <section id="about" className="bg-white py-24 md:py-32">
       <div className="section-wrap grid items-center gap-12 md:grid-cols-[0.83fr_1.17fr] md:gap-24">
-        <div className="about-brand-card relative min-h-[320px] overflow-hidden bg-[#fff3f1] p-8 sm:min-h-[380px] sm:p-11">
+        <div className="feature-frame about-feature-frame">
+          <div className="feature-frame-accent" aria-hidden="true" />
           <img
-            aria-hidden="true"
-            alt=""
-            className="about-brand-watermark pointer-events-none absolute -right-16 -top-14 w-[340px] opacity-[0.12]"
-            src="/Zenith_Private_Care_Circle_Only.png"
+            className="feature-photo"
+            src="/595298661_1537845153985039_279402178270049398_n.jpg"
+            alt="জেনিথ প্রাইভেট কেয়ারের শিক্ষার্থী ও শিক্ষক"
+            loading="lazy"
           />
-          <div className="absolute inset-5 border border-[#e6babb] sm:inset-7" />
-          <div className="relative flex h-full min-h-[255px] flex-col justify-between sm:min-h-[296px]">
-            <span className="grid size-14 place-items-center bg-[#a94754] text-white">
-              <BookOpenCheck size={25} strokeWidth={1.4} />
+          <div className="feature-photo-caption">
+            <span className="grid size-11 place-items-center bg-white text-[#a94754]">
+              <BookOpenCheck size={21} strokeWidth={1.5} />
             </span>
-            <div className="max-w-[280px]">
-              <p className="font-editorial text-[31px] leading-[1.5] text-[#873644]">
-                প্রত্যেক শিক্ষার্থীর বেড়ে ওঠার সুযোগ প্রাপ্য।
-              </p>
-              <div className="mt-5 h-px w-12 bg-[#e49a9d]" />
-            </div>
-            <span className="self-end text-[10px] font-bold uppercase tracking-[0.2em] text-[#8c6670]">
-              জেনিথ প্রাইভেট কেয়ার
-            </span>
+            <p>প্রতিটি শিক্ষার্থীর স্বপ্নই আমাদের দায়িত্ব।</p>
           </div>
         </div>
         <div className="max-w-[555px]">

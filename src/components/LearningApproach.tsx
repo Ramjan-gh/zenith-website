@@ -46,24 +46,32 @@ export function LearningApproach() {
             দেখি।
           </p>
         </div>
-        <div className="mt-14 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
-          {priorities.map(({ title, description, Icon }, index) => (
-            <article
-              className="border-b border-white/15 py-7 sm:px-6 sm:py-8 lg:border-b-0 lg:border-r lg:first:pl-0 lg:last:border-r-0"
-              key={title}
-            >
-              <div className="flex items-center justify-between">
-                <Icon size={23} strokeWidth={1.35} className="text-[#f0b2aa]" />
-                <span className="font-editorial text-[14px] text-white/35">
-                  0{index + 1}
-                </span>
-              </div>
-              <h3 className="mt-6 font-editorial text-[21px] text-white">{title}</h3>
-              <p className="mt-2 max-w-[210px] text-[12px] leading-[1.8] text-white/60">
-                {description}
-              </p>
-            </article>
-          ))}
+        <div className="learning-feature-grid mt-14">
+          <div className="learning-feature-image">
+            <img
+              src="/480958814_1314823962953827_5043856519957030155_n.jpg"
+              alt="জেনিথ প্রাইভেট কেয়ারের শিক্ষার্থী"
+              loading="lazy"
+            />
+            <span>শেখার আনন্দেই তৈরি হয় আত্মবিশ্বাস</span>
+          </div>
+          <div className="grid border-t border-white/15 sm:grid-cols-2">
+            {priorities.map(({ title, description, Icon }, index) => (
+              <article
+                className="border-b border-white/15 py-7 sm:px-6 sm:py-8"
+                key={title}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon size={23} strokeWidth={1.35} className="text-[#f0b2aa]" />
+                  <span className="font-editorial text-[14px] text-white/35">0{index + 1}</span>
+                </div>
+                <h3 className="mt-6 font-editorial text-[21px] text-white">{title}</h3>
+                <p className="mt-2 max-w-[210px] text-[12px] leading-[1.8] text-white/60">
+                  {description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
         <a
           href="#admission"
