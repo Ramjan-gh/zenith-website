@@ -1,8 +1,8 @@
 :root {
-  --navy: #761f2c;
-  --navy-light: #8c2433;
-  --gold: #d7787c;
-  --paper: #fcf8f8;
+  --navy: #873644;
+  --navy-light: #a94754;
+  --gold: #e49a9d;
+  --paper: #fff8f7;
   --body: #4b5563;
   --serif: "Noto Serif Bengali", Georgia, serif;
 }
@@ -176,7 +176,132 @@ textarea:focus-visible {
 }
 
 .hero {
-  background: #761f2c;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(255 222 155 / 18%), transparent 34%),
+    linear-gradient(125deg, #bd263f 0%, #d83149 55%, #e64053 100%);
+}
+
+.hero-watermark {
+  z-index: -1;
+  opacity: 0.14;
+  animation: hero-drift 16s ease-in-out infinite alternate;
+}
+
+.hero-orbit {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-orbit-one {
+  top: -290px;
+  right: -210px;
+  width: 720px;
+  aspect-ratio: 1;
+}
+
+.hero-orbit-two {
+  top: -215px;
+  right: -135px;
+  width: 570px;
+  aspect-ratio: 1;
+}
+
+.hero-copy {
+  animation: hero-enter 700ms both;
+}
+
+.hero-banner {
+  animation: hero-enter 850ms 120ms both;
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.hero-banner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 80px rgb(45 10 20 / 34%);
+}
+
+.hero-marquee {
+  overflow: hidden;
+}
+
+.hero-marquee-track,
+.hero-marquee-group,
+.hero-marquee-item {
+  display: flex;
+  align-items: center;
+}
+
+.hero-marquee-track {
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.hero-marquee-group {
+  flex: none;
+}
+
+.hero-marquee-item {
+  gap: 10px;
+  padding-inline: 25px;
+  color: rgb(255 255 255 / 75%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.hero-marquee-item svg {
+  color: #ffd0c9;
+}
+
+.about-brand-card {
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.about-brand-card:hover {
+  box-shadow: 0 24px 60px rgb(135 54 68 / 12%);
+  transform: translateY(-3px);
+}
+
+.about-brand-watermark {
+  transition: transform 450ms ease, opacity 450ms ease;
+}
+
+.about-brand-card:hover .about-brand-watermark {
+  opacity: 0.2;
+  transform: rotate(12deg) scale(1.05);
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, -8px, 0) rotate(-5deg);
+  }
+  to {
+    transform: translate3d(0, 18px, 0) rotate(5deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .program-card {
@@ -217,6 +342,34 @@ textarea:focus-visible {
   .section-wrap {
     width: min(100% - 36px, 560px);
   }
+
+  .hero-watermark {
+    top: 4%;
+    right: -38%;
+    width: 100vw;
+    opacity: 0.1;
+  }
+
+  .hero-orbit-one {
+    top: -160px;
+    right: -230px;
+    width: 480px;
+  }
+
+  .hero-orbit-two {
+    top: -110px;
+    right: -180px;
+    width: 380px;
+  }
+
+  .hero-marquee-track {
+    animation-duration: 25s;
+  }
+
+  .hero-banner:hover,
+  .about-brand-card:hover {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -225,5 +378,12 @@ textarea:focus-visible {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-watermark,
+  .hero-copy,
+  .hero-banner,
+  .hero-marquee-track {
+    animation: none !important;
   }
 }

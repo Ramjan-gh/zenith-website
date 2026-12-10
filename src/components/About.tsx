@@ -4,19 +4,25 @@ export function About() {
   return (
     <section id="about" className="bg-white py-24 md:py-32">
       <div className="section-wrap grid items-center gap-12 md:grid-cols-[0.83fr_1.17fr] md:gap-24">
-        <div className="relative min-h-[320px] bg-[#f1eee8] p-8 sm:min-h-[380px] sm:p-11">
-          <div className="absolute inset-5 border border-[#d8c8a9] sm:inset-7" />
+        <div className="about-brand-card relative min-h-[320px] overflow-hidden bg-[#fff3f1] p-8 sm:min-h-[380px] sm:p-11">
+          <img
+            aria-hidden="true"
+            alt=""
+            className="about-brand-watermark pointer-events-none absolute -right-16 -top-14 w-[340px] opacity-[0.12]"
+            src="/Zenith_Private_Care_Circle_Only.png"
+          />
+          <div className="absolute inset-5 border border-[#e6babb] sm:inset-7" />
           <div className="relative flex h-full min-h-[255px] flex-col justify-between sm:min-h-[296px]">
-            <span className="grid size-14 place-items-center bg-[#761f2c] text-[#f0b2aa]">
+            <span className="grid size-14 place-items-center bg-[#a94754] text-white">
               <BookOpenCheck size={25} strokeWidth={1.4} />
             </span>
             <div className="max-w-[280px]">
-              <p className="font-editorial text-[31px] leading-[1.5] text-[#761f2c]">
+              <p className="font-editorial text-[31px] leading-[1.5] text-[#873644]">
                 প্রত্যেক শিক্ষার্থীর বেড়ে ওঠার সুযোগ প্রাপ্য।
               </p>
-              <div className="mt-5 h-px w-12 bg-[#d7787c]" />
+              <div className="mt-5 h-px w-12 bg-[#e49a9d]" />
             </div>
-            <span className="self-end text-[10px] font-bold uppercase tracking-[0.2em] text-[#7f725c]">
+            <span className="self-end text-[10px] font-bold uppercase tracking-[0.2em] text-[#8c6670]">
               জেনিথ প্রাইভেট কেয়ার
             </span>
           </div>
@@ -39,7 +45,7 @@ export function About() {
           </p>
           <a
             href="#programs"
-            className="mt-7 inline-flex items-center gap-2 text-[13px] font-bold text-[#8c2433] transition-colors hover:text-[#9e3b46]"
+            className="mt-7 inline-flex items-center gap-2 text-[13px] font-bold text-[#a94754] transition-colors hover:text-[#b95f6a]"
           >
             শিক্ষা কার্যক্রম দেখুন <span aria-hidden="true">→</span>
           </a>
